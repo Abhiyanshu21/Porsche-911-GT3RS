@@ -505,6 +505,19 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 #frontLab.motor #partsView,#frontLab.motor #motorPeek,#motorView[hidden]{display:none}
 #labBar button{min-height:40px}
 @media(max-width:600px){#motorPeek{letter-spacing:0}#labBar span{font-size:11px}}
+
+#hsPanel dl:empty{display:none}
+#hsStage{transition:transform .25s ease-out}
+#hsImgA{border-radius:inherit}
+#hsDots .dot{filter:drop-shadow(0 2px 6px #0009)}
+@media(max-width:760px){
+#hsStage{overflow:visible;border-radius:12px;transform:none!important}
+#hsStage:has(.dot[aria-expanded=true]){margin-bottom:180px}
+#hsStage #hsPanel{position:absolute;top:calc(100% + 5px);left:0!important;right:0!important;width:100%;padding:14px;max-height:175px;overflow:auto}
+#hsPanel h3{font-size:23px}#hsPanel p{font-size:13px}
+#hsStage .hs-hint{bottom:6px;left:6px;font-size:10px;padding:4px}
+#hsStage .hs-lines{display:none}
+}
 </style>
 </head>
 <body>
@@ -1453,17 +1466,12 @@ const SCENES = [
   { id: 'front', label: 'Front', img: 104, alt: 'Front three-quarter view of the car', spots: [
     { x: 50, y: 52, title: 'Front LED headlights', body: 'The round headlamp is a 911 signature. In the footage a ring of light wakes around the projector unit.', dl: [['Unit', 'One round LED headlight per side'], ['Role', 'Main beam, low beam and light signature']] },
     { x: 36, y: 67, title: 'Front aerodynamic intakes', body: 'Large openings in the front bumper feed air to the cooling system. The front also carries wing elements that are continuously adjustable as part of Porsche Active Aerodynamics.', dl: [['Front wing', 'Continuously adjustable elements'], ['Total downforce', '409 kg at 200 km/h']] }] },
-  { id: 'wheel', label: 'Wheel & brake', img: 336, alt: 'Close-up of a centre-lock wheel and yellow brake caliper', spots: [
-    { x: 31, y: 50, title: 'Alloy wheels', body: 'The footage shows a centre-lock wheel: one central fastening instead of five lug bolts, a motorsport solution that saves weight and time.', dl: [['Fastening', 'Centre-lock'], ['Tyres on a tested car', '275/35 R20 front · 335/30 R21 rear']] },
-    { x: 76, y: 52, title: 'Performance brakes', body: 'Front axle: aluminium monobloc fixed calipers with six pistons each, gripping large discs. The yellow caliper and drilled disc are visible in the footage.', dl: [['Front calipers', '6-piston, monobloc, fixed'], ['Front disc diameter', '408 mm']] }] },
-  { id: 'rear', label: 'Exhaust', img: 392, alt: 'Rear bumper with twin tailpipes', spots: [
-    { x: 17, y: 67, title: 'Exhaust system', body: 'Two tailpipes sit low and central under the rear bumper, beneath the model plate. The engine behind them is a naturally aspirated flat-six that turns to 9,000 r/min.', dl: [['As seen in footage', 'Two central tailpipes'], ['Engine limit', '9,000 r/min']] }] },
-  { id: 'wing', label: 'Rear wing', img: 528, alt: 'Carbon rear wing seen above the engine cover', spots: [
-    { x: 36, y: 40, title: 'Rear spoiler', body: 'A two-part rear wing. On straights a Drag Reduction System (DRS) changes the wing to cut drag — a first for a production Porsche.', dl: [['Rear wing', 'Two-part, adjustable'], ['DRS', 'First in a production Porsche'], ['Downforce', '409 kg at 200 km/h']] }] },
+  { id: 'wheel', label: 'Wheel & brake', alt: "Bronze spokes, drilled brake disc and yellow caliper", spots: [{"x":19,"y":61,"title":"Centre lock","body":"A single fastener holds the wheel to the hub. The spokes transfer acceleration and braking forces between the hub and the tyre.","dl":[]},{"x":52,"y":32,"title":"Brake disc","body":"The disc spins with the wheel. Pads squeeze its faces to slow the car, turning motion into heat.","dl":[]},{"x":68,"y":48,"title":"Brake caliper","body":"Hydraulic pressure moves the pistons inside the yellow housing, pressing the pads against the disc.","dl":[]}] },
+  { id: 'rear', label: 'Exhaust', alt: "Heat-tinted twin exhaust outlets beneath a red bumper", spots: [{"x":47,"y":44,"title":"Twin tailpipes","body":"These two central outlets carry exhaust gases away from the rear-mounted flat-six.","dl":[]},{"x":85,"y":45,"title":"Diffuser fins","body":"The vertical fins guide air leaving the underbody, helping the flow stay aligned behind the car.","dl":[]}] },
+  { id: 'wing', label: 'Rear wing', alt: "Carbon rear wing against a mountain sunset", spots: [{"x":45,"y":31,"title":"Upper wing","body":"The adjustable upper element changes angle to balance downforce and drag.","dl":[]},{"x":60,"y":75,"title":"Wing support","body":"The supports transfer aerodynamic loads from the wing into the car.","dl":[]},{"x":87,"y":38,"title":"End plate","body":"The end plate helps limit airflow spilling around the tip of the wing.","dl":[]}] },
   { id: 'engine', label: 'Engine', img: 640, alt: 'Engine rendered on a dark studio background', spots: [
     { x: 50, y: 50, title: 'Flat-six engine', body: 'The real engine is a naturally aspirated 4.0-litre six-cylinder boxer. The render in this footage is AI-generated and only illustrative.', dl: [['Displacement', '3,996 cc (102.0 × 81.5 mm)'], ['Power', '525 PS at 8,500 r/min'], ['Torque', '465 Nm at 6,300 r/min'], ['Max speed', '9,000 r/min']] }] },
-  { id: 'cabin', label: 'Cockpit', img: 800, alt: 'Driver view of the steering wheel and instruments', spots: [
-    { x: 31, y: 54, title: 'Interior cockpit', body: 'A driver-first layout: a compact steering wheel with a 12 o\'clock marker and the instrument cluster right behind it.', dl: [['Transmission', '7-speed PDK'], ['Drive', 'Rear-wheel'], ['Unladen weight', '1,450 kg (DIN)']] }] }
+  { id: 'cabin', label: 'Cockpit', alt: "Driver’s view over the steering wheel toward a coastal road", spots: [{"x":51,"y":26,"title":"Steering marker","body":"The yellow stripe marks the top of the steering wheel, giving the driver a quick reference during a turn.","dl":[]},{"x":51,"y":53,"title":"Tachometer","body":"The central dial shows engine speed in revolutions per minute, so the driver can judge when to shift.","dl":[]},{"x":75,"y":66,"title":"Shift paddle","body":"Pull the right paddle to request an upshift without taking your hands off the steering wheel.","dl":[]}] }
 ];
 const hsStage = $('#hsStage'), imgA = $('#hsImgA'), imgB = $('#hsImgB'), hsDots = $('#hsDots'), hsPanel = $('#hsPanel'), hsPath = $('#hsPath'), hsEnd = $('#hsEnd'), hsHint = $('#hsHint');
 let hsCur = -1, hsOpen = null, hsBusy = false;
@@ -1475,7 +1483,7 @@ function hsClose(instant) {
   hsHint.style.opacity = 1;
 }
 function hsShow(sp, btn) {
-  if (hsOpen === btn) return hsClose();
+  if(HAS_GSAP)gsap.killTweensOf(hsPanel); if (hsOpen === btn) return hsClose();
   if (hsOpen) hsOpen.setAttribute('aria-expanded', 'false');
   hsOpen = btn; btn.setAttribute('aria-expanded', 'true'); hsHint.style.opacity = 0;
   $('#hsTitle').textContent = sp.title; $('#hsBody').textContent = sp.body; $('#hsDl').innerHTML = sp.dl.map(d => `<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('');
@@ -1560,20 +1568,34 @@ for(const part of partView.querySelectorAll('.module')){
 }
 partView.addEventListener('click',e=>{if(!e.target.closest('.module'))setParts(!exploded)});
 
+let viewRequest=0;
 async function hsScene(i) {
-  if (i === hsCur || hsBusy) return; hsBusy = true; hsClose(true);
-  const sc = SCENES[i], src = frameUrl(sc.img);
-  $$('#hsTabs button').forEach((b, k) => b.setAttribute('aria-selected', k === i));
-  $('#hsMiss').style.display = 'none';
-  const first = hsCur <= 0 || motorMode; hsCur = i;
+  if(i===hsCur)return;
+  const request=++viewRequest;
+  if(HAS_GSAP)gsap.killTweensOf(hsPanel);
+  hsClose(true);hsPanel.style.visibility='hidden';hsPath.setAttribute('d','');hsEnd.setAttribute('r',0);
+  const sc=SCENES[i],src='details/'+sc.id+'.webp';
+  $$('#hsTabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  $('#hsMiss').style.display='none';
+  hsCur=i;
   const inLab=i===0||sc.id==='engine';lab.hidden=!inLab;hsStage.hidden=inLab;changeLab(sc.id==='engine');
-  if(inLab){hsBusy=false;return;}
-  try { const im = new Image(); im.src = src; await im.decode(); } catch { $('#hsMiss').style.display = 'grid'; $('#hsMiss').textContent = `Missing image: ${src}. Keep index.html next to the frames folder.`; missing('image', src); hsBusy = false; return; }
-  hsDots.innerHTML = '';
-  if (first || !HAS_GSAP || RM) { imgA.src = src; imgA.alt = sc.alt; hsRender(sc); hsBusy = false; return; }
-  imgB.src = src; imgB.alt = sc.alt;
-  const cx = sc.spots[0].x;
-  gsap.fromTo(imgB, { clipPath: `circle(0% at ${cx}% 55%)` }, { clipPath: `circle(150% at ${cx}% 55%)`, duration: 1, ease: 'power2.inOut', onComplete: () => { imgA.src = src; imgA.alt = sc.alt; gsap.set(imgB, { clipPath: 'inset(0 100% 0 0)' }); hsRender(sc); hsBusy = false; } });
+  $('#hsCred').textContent=inLab?'Concept view · The GT3 RS is rear-engined. The front layout and cutaway are illustrative.':'AI-generated detail study · Select a glowing point to explore the components.';
+  hsDots.replaceChildren();
+  if(inLab)return;
+  const im=new Image();im.src=src;
+  hsHint.textContent='Loading view…';
+  try{await im.decode()}catch{
+    if(request!==viewRequest)return;
+    hsHint.textContent='View unavailable';imgA.removeAttribute('src');hsCur=-1;return;
+  }
+  if(request!==viewRequest)return;
+  hsHint.textContent='Select a glowing point';
+  hsStage.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;
+  imgA.src=src;imgA.alt=sc.alt;
+  const opening={wheel:'scale(1.22) rotate(-6deg)',rear:'scale(1.18) translateY(6%)',wing:'scale(1.2) translateX(-7%)',cabin:'scale(1.28)'};
+  imgA.getAnimations().forEach(a=>a.cancel());
+  if(!RM)imgA.animate([{transform:opening[sc.id],filter:'brightness(.46)'},{transform:'none',filter:'brightness(1)'}],{duration:950,easing:'cubic-bezier(.16,.8,.2,1)'});
+  hsRender(sc);
 }
 $('#hsTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) hsScene(+b.dataset.i); });
 $('#hsTabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const bs = $$('#hsTabs button'); const i = bs.indexOf(document.activeElement); if (i < 0) return; const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); });
@@ -1864,7 +1886,7 @@ function initAnimations() {
     /* parallax */
     gsap.utils.toArray('.lede').filter(el => !el.closest('#heritage, #aero')).forEach(el => gsap.fromTo(el, { y: 36 }, { y: -26, ease: 'none', scrollTrigger: { trigger: el, scrub: true, start: 'top bottom', end: 'bottom top' } }));
 
-    gsap.fromTo('#hsImgA', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#hsStage', start: 'top 95%', end: 'top 20%', scrub: .6 } });
+
     /* section-specific staggers */
     gsap.from('.cfg-panel fieldset, .cfg-sum, .cfg-row', { x: 50, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.cfg-panel', start: 'top 80%', once: true } });
     gsap.from('.sw', { scale: 0, duration: .5, stagger: .06, ease: 'back.out(2.4)', scrollTrigger: { trigger: '#swatches', start: 'top 88%', once: true } });
